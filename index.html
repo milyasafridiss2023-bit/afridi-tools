@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Afridi Tools — Useful tools, without the noise</title>
+<meta name="description" content="Afridi Tools by M Ilyas Afridi: 44 free tools and resources — web apps, WhatsApp bot, AI chat, typing practice, built-in utilities, calculators and legitimate free/open-source software. No login needed.">
+<link rel="canonical" href="https://afriditools.xyz/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Afridi Tools">
+<meta property="og:title" content="Afridi Tools — Useful tools, without the noise">
+<meta property="og:description" content="44 free tools curated and maintained by M Ilyas Afridi. Web apps, built-in utilities, calculators and legitimate free/open-source resources with official logos and downloads.">
+<meta property="og:url" content="https://afriditools.xyz/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0a0a12">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<noscript><link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Afridi Tools",
+  "url": "https://afriditools.xyz/",
+  "description": "Free tools curated and maintained by M Ilyas Afridi.",
+  "author": { "@type": "Person", "name": "M Ilyas Afridi", "url": "https://milyasafr.cv" },
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://afriditools.xyz/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+</head>
+<body>
+<div class="orb orb1" aria-hidden="true"></div>
+<div class="orb orb2" aria-hidden="true"></div>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="Afridi Tools home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#brandGrad)"/><path d="M32 11 51 51h-9.8L32 29.8 22.8 51H13Z" fill="#14101f"/><rect x="23.5" y="40.5" width="17" height="5.2" rx="2.6" fill="#f5f2ea"/></svg>
+      <span>AFRIDI <span class="brand-accent">TOOLS</span><small>by M Ilyas Afridi</small></span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+      <a href="#directory">Tools</a>
+      <a href="#categories">Categories</a>
+      <a href="#trending">Trending</a>
+      <a href="#resources">Premium Resources</a>
+      <a href="about.html">About</a>
+      <a href="https://milyasafr.cv" class="nav-portfolio" target="_blank" rel="noopener">Portfolio</a>
+      <a href="contact.html" class="nav-cta">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div id="home-view">
+    <section class="hero">
+      <div class="giant" aria-hidden="true">TOOLS</div>
+      <div class="wrap hero-grid">
+        <div class="hero-main">
+        <span class="hero-badge">✦ Afridi Tools</span>
+        <h1>Useful tools,<br><em>without the noise.</em></h1>
+        <p class="typing" id="typing" aria-hidden="true"></p>
+        <p class="lede">Free web tools built by Afridi, handy built-in utilities that run in your
+          browser, and a hand-picked shelf of legitimate free and open-source software.
+          No account, no login, no clutter.</p>
+        <form class="search-box" id="search-form" role="search">
+          <label class="skip-link" for="search-input">Search tools</label>
+          <input id="search-input" type="search" placeholder="Search tools… try “downloader”, “password”  ( press / )"
+                 autocomplete="off" aria-label="Search tools by name or description">
+          <button type="submit">Search</button>
+        </form>
+        <div class="quick-chips" aria-label="Popular searches">
+          <span>Popular</span>
+          <button type="button" data-q="downloader">Downloader</button>
+          <button type="button" data-q="password">Password</button>
+          <button type="button" data-q="typing">Typing</button>
+          <button type="button" data-q="ai">AI chat</button>
+          <button type="button" data-q="whatsapp">WhatsApp bot</button>
+        </div>
+        <div class="icon-strip" id="icon-strip" aria-label="All tools"></div>
+        <div class="hero-stats" aria-label="Site statistics">
+          <div><strong id="stat-tools">—</strong>Tools &amp; resources</div>
+          <div><strong data-count="100" data-suffix="%">0%</strong>Free to use</div>
+          <div><strong data-count="0">0</strong>Logins required</div>
+        </div>
+        </div>
+        <aside class="spotlight" id="spotlight" aria-label="Featured tool"></aside>
+      </div>
+    </section>
+
+    <section class="block recent-viewed" id="recently-viewed" hidden aria-labelledby="recently-viewed-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">Jump back in</p>
+            <h2 id="recently-viewed-heading">Recently <span>viewed</span></h2>
+          </div>
+        </div>
+        <div class="recent-row" id="recently-viewed-grid"></div>
+      </div>
+    </section>
+
+    <section class="block" id="trending" aria-labelledby="trending-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">01 — Trending</p>
+            <h2 id="trending-heading">Trending <span>now</span></h2>
+            <p>The tools people reach for most.</p>
+          </div>
+          <span class="updated">Updated 18 December 2026</span>
+        </div>
+        <div class="grid" id="trending-grid" aria-live="polite">
+          <div class="skeleton" aria-hidden="true"></div>
+          <div class="skeleton" aria-hidden="true"></div>
+          <div class="skeleton" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="block" id="categories" aria-labelledby="categories-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">02 — Categories</p>
+            <h2 id="categories-heading">Browse by <span>category</span></h2>
+            <p>Every tool and resource, divided into clear categories. Tap one to jump straight to it.</p>
+          </div>
+        </div>
+        <div class="category-grid" id="category-grid"></div>
+      </div>
+    </section>
+
+    <section class="block" id="directory" aria-labelledby="directory-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">03 — Directory</p>
+            <h2 id="directory-heading">All <span>tools</span></h2>
+            <p>Search matches names and descriptions. Filter by category, sort your way.</p>
+          </div>
+          <span class="updated" id="result-count" role="status"></span>
+        </div>
+        <div class="controls">
+          <div class="chips" id="category-chips" role="group" aria-label="Filter by category"></div>
+          <div class="sort-wrap">
+            <label for="sort-select">Sort by</label>
+            <select id="sort-select">
+              <option value="popularity">Popularity</option>
+              <option value="newest">Newest</option>
+              <option value="az">Name (A–Z)</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid" id="tools-grid" aria-live="polite">
+          <div class="skeleton" aria-hidden="true"></div>
+          <div class="skeleton" aria-hidden="true"></div>
+          <div class="skeleton" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="recent" aria-labelledby="recent-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">04 — Fresh</p>
+            <h2 id="recent-heading">Recently <span>added</span></h2>
+            <p>The newest additions to the shelf.</p>
+          </div>
+        </div>
+        <div class="grid" id="recent-grid">
+          <div class="skeleton" aria-hidden="true"></div>
+          <div class="skeleton" aria-hidden="true"></div>
+          <div class="skeleton" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="resources" aria-labelledby="resources-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">05 — Free &amp; open-source</p>
+            <h2 id="resources-heading">Premium <span>Resources</span></h2>
+            <p>Premium-quality software that is genuinely free: legitimate free alternatives,
+              open-source applications and official freeware — always from the official source.
+              Nothing pirated, ever.</p>
+          </div>
+          <span class="updated">Verified 18 December 2026</span>
+        </div>
+        <div class="grid" id="resources-grid">
+          <div class="skeleton" aria-hidden="true"></div>
+          <div class="skeleton" aria-hidden="true"></div>
+          <div class="skeleton" aria-hidden="true"></div>
+        </div>
+        <p class="note" style="margin-top:1.4rem">Every resource above is legitimate free or
+          open-source software. Download buttons go to the official project website only.
+          If a link ever stops working, please
+          <a href="mailto:hello@milyasafr.cv?subject=Broken%20link%20on%20Afridi%20Tools">report it</a>
+          and it will be fixed.</p>
+      </div>
+    </section>
+
+    <section class="block" id="faq" aria-labelledby="faq-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">06 — Questions</p>
+            <h2 id="faq-heading">Frequently <span>asked</span></h2>
+          </div>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>Is everything here really free?</summary>
+            <p>Yes. Tools built by Afridi are free to use, the built-in utilities are free,
+              and every Premium Resource is legitimate free or open-source software from its
+              official site. Nothing pirated, ever.</p>
+          </details>
+          <details>
+            <summary>Do I need an account or login?</summary>
+            <p>No. There is no registration and no login anywhere on Afridi Tools.
+              Favorites and recently viewed tools are remembered only in your own browser.</p>
+          </details>
+          <details>
+            <summary>Is my data private when I use the utilities?</summary>
+            <p>Yes. The built-in utilities (password generator, hash generator, converters and
+              the rest) run entirely in your browser. What you type is never sent to a server.</p>
+          </details>
+          <details>
+            <summary>How do I request a new tool?</summary>
+            <p>Use the request button below and describe the tool you need. Good suggestions
+              get built and added to the directory.</p>
+          </details>
+          <details>
+            <summary>Who maintains Afridi Tools?</summary>
+            <p>Afridi Tools is curated and maintained by M Ilyas Afridi, creator of
+              Hack Sphere X and the Muno x Afridi WhatsApp bot.</p>
+          </details>
+        </div>
+        <div class="request-cta">
+          <div>
+            <h3>Need a tool that is not here?</h3>
+            <p>Tell me what you need — if it is useful, I will build it and add it to the shelf.</p>
+          </div>
+          <a class="btn" href="mailto:hello@milyasafr.cv?subject=Tool%20request%20for%20Afridi%20Tools&body=Tool%20name%3A%0AWhat%20it%20should%20do%3A%0A">Request a tool</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="detail-view" hidden></div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <svg viewBox="0 0 64 64" aria-hidden="true" style="width:34px;height:34px"><defs><linearGradient id="brandGradF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#brandGradF)"/><path d="M32 11 51 51h-9.8L32 29.8 22.8 51H13Z" fill="#14101f"/><rect x="23.5" y="40.5" width="17" height="5.2" rx="2.6" fill="#f5f2ea"/></svg>
+          <span>AFRIDI <span class="brand-accent">TOOLS</span></span>
+        </a>
+        <p style="color:var(--muted);max-width:42ch">A scalable digital utility hub, curated and
+          maintained by <strong>M Ilyas Afridi</strong> — creator of Hack Sphere X and the
+          Muno x Afridi bot.</p>
+      </div>
+      <nav aria-label="Footer">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="#directory">All tools</a></li>
+          <li><a href="#trending">Trending</a></li>
+          <li><a href="#resources">Premium Resources</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="https://milyasafr.cv" target="_blank" rel="noopener noreferrer">Portfolio</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Categories">
+        <h3>Categories</h3>
+        <ul id="footer-categories"></ul>
+      </nav>
+      <nav aria-label="Site information">
+        <h3>Site</h3>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="mailto:hello@milyasafr.cv">hello@milyasafr.cv</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Afridi Tools · Owned and maintained by M Ilyas Afridi</span>
+      <span>Last updated: 18 December 2026</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="to-top" type="button" aria-label="Back to top">↑</button>
+<script src="assets/js/tools-data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+document.querySelectorAll(".quick-chips button[data-q]").forEach(function (b) {
+  b.addEventListener("click", function () {
+    var input = document.getElementById("search-input");
+    if (!input) return;
+    input.value = b.getAttribute("data-q");
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    var target = document.getElementById("directory");
+    if (target) target.scrollIntoView({ behavior: "smooth" });
+  });
+});
+</script>
+
+<script>
+(function () {
+  var el = document.getElementById("typing");
+  if (!el) return;
+  var words = ["Multi Downloader", "Afridi AI Chat", "WhatsApp Bot", "Typing Master", "Free Utilities"];
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = words[0]; return; }
+  var wi = 0, ci = 0, deleting = false;
+  function tick() {
+    var word = words[wi];
+    ci += deleting ? -1 : 1;
+    el.textContent = word.slice(0, ci);
+    var delay = deleting ? 42 : 82;
+    if (!deleting && ci === word.length) { delay = 1500; deleting = true; }
+    else if (deleting && ci === 0) { deleting = false; wi = (wi + 1) % words.length; delay = 320; }
+    setTimeout(tick, delay);
+  }
+  tick();
+})();
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+</body>
+</html>
