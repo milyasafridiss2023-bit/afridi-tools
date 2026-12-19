@@ -53,7 +53,7 @@
       <a href="#trending">Trending</a>
       <a href="#resources">Premium Resources</a>
       <a href="about.html">About</a>
-      <a href="https://milyasafr.cv" class="nav-portfolio" target="_blank" rel="noopener">Portfolio</a>
+      <a href="https://milyasafr.cv" class="nav-portfolio" target="_blank" rel="noopener noreferrer">Portfolio</a>
       <a href="contact.html" class="nav-cta">Contact</a>
     </nav>
   </div>
@@ -308,38 +308,7 @@
 <button class="to-top" id="to-top" type="button" aria-label="Back to top">↑</button>
 <script src="assets/js/tools-data.js"></script>
 <script src="assets/js/app.js"></script>
-<script>
-document.querySelectorAll(".quick-chips button[data-q]").forEach(function (b) {
-  b.addEventListener("click", function () {
-    var input = document.getElementById("search-input");
-    if (!input) return;
-    input.value = b.getAttribute("data-q");
-    input.dispatchEvent(new Event("input", { bubbles: true }));
-    var target = document.getElementById("directory");
-    if (target) target.scrollIntoView({ behavior: "smooth" });
-  });
-});
-</script>
 
-<script>
-(function () {
-  var el = document.getElementById("typing");
-  if (!el) return;
-  var words = ["Multi Downloader", "Afridi AI Chat", "WhatsApp Bot", "Typing Master", "Free Utilities"];
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = words[0]; return; }
-  var wi = 0, ci = 0, deleting = false;
-  function tick() {
-    var word = words[wi];
-    ci += deleting ? -1 : 1;
-    el.textContent = word.slice(0, ci);
-    var delay = deleting ? 42 : 82;
-    if (!deleting && ci === word.length) { delay = 1500; deleting = true; }
-    else if (deleting && ci === 0) { deleting = false; wi = (wi + 1) % words.length; delay = 320; }
-    setTimeout(tick, delay);
-  }
-  tick();
-})();
-</script>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 </body>
 </html>

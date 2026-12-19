@@ -104,6 +104,10 @@
   function assetSrc(file, dir) {
     return (window.__ICONS && window.__ICONS[file]) || (dir + file);
   }
+  document.addEventListener("error", function (e) {
+    var t = e.target;
+    if (t && t.tagName === "IMG" && t.hasAttribute("data-initial")) window.__logoFallback(t);
+  }, true);
   window.__logoFallback = function (img) {
     var span = document.createElement("span");
     span.className = "logo-fallback";
@@ -114,9 +118,9 @@
     var t = TILES[item.id] || ["#8b5cf6", "#f59e0b", item.icon || "spark"];
     var initial = esc((item.name || "A").charAt(0).toUpperCase());
     var inner = t[2] === "photo"
-      ? '<img src="' + assetSrc("ilyas.svg", "assets/img/") + '" alt="" loading="lazy" data-initial="' + initial + '" onerror="window.__logoFallback(this)">'
+      ? '<img src="' + assetSrc("ilyas.svg", "assets/img/") + '" alt="" loading="lazy" data-initial="' + initial + '">'
       : t[2].indexOf("logo:") === 0
-        ? '<img class="logo-img" src="' + assetSrc(t[2].slice(5), "assets/icons/") + '" alt="" loading="lazy" data-initial="' + initial + '" onerror="window.__logoFallback(this)">'
+        ? '<img class="logo-img" src="' + assetSrc(t[2].slice(5), "assets/icons/") + '" alt="" loading="lazy" data-initial="' + initial + '">'
         : icon(t[2]);
     return '<span class="icon-badge' + (large ? " icon-badge-lg" : "") +
       '" style="--g1:' + t[0] + ";--g2:" + t[1] + '" aria-hidden="true">' + inner + "</span>";
@@ -1450,4 +1454,33 @@
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
+})();
+
+/* Quick-search chips + hero typing (external for CSP: no inline scripts) */
+(function () {
+  document.querySelectorAll(".quick-chips button[data-q]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var input = document.getElementById("search-input");
+      if (!input) return;
+      input.value = b.getAttribute("data-q");
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+      var target = document.getElementById("directory");
+      if (target) target.scrollIntoView({ behavior: "smooth" });
+    });
+  });
+  var el = document.getElementById("typing");
+  if (!el) return;
+  var words = ["Multi Downloader", "Afridi AI Chat", "WhatsApp Bot", "Typing Master", "Free Utilities"];
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = words[0]; return; }
+  var wi = 0, ci = 0, deleting = false;
+  function tick() {
+    var word = words[wi];
+    ci += deleting ? -1 : 1;
+    el.textContent = word.slice(0, ci);
+    var delay = deleting ? 42 : 82;
+    if (!deleting && ci === word.length) { delay = 1500; deleting = true; }
+    else if (deleting && ci === 0) { deleting = false; wi = (wi + 1) % words.length; delay = 320; }
+    setTimeout(tick, delay);
+  }
+  tick();
 })();
